@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Toadstool Isle</title>
+<meta property="og:title" content="Toadstool Isle">
+<meta property="og:image" content="https://wtfdivyanshh.github.io/toadstool-isle/media/toadstool-isle.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="An interactive 3D floating fantasy island modelled in Blender and shown with three.js. Orbit, zoom and fly to a giant purple mushroom tower, a shingled cliff village, autumn trees, a waterfall and rope bridge, and switch between day, sunset and night. Bright stylised game-art look with hot-air balloons and drifting clouds.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{--plum:#3b1f5c;--cream:#fff6e6;--sun:#ffb02e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;color-scheme:light}
+body{background:#8fd0f2;color:var(--plum);font:500 16px/1.4 "Baloo 2",ui-rounded,"Trebuchet MS",sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+h1{position:fixed;left:24px;top:14px;margin:0;font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1.05;color:var(--cream);text-shadow:0 2px 0 #3b1f5c99,0 3px 14px #3b1f5c66;pointer-events:none}
+.bar{position:fixed;display:flex;gap:4px;padding:5px;background:var(--cream);border-radius:18px;box-shadow:0 3px 0 #3b1f5c55,0 10px 28px #3b1f5c44}
+#views{left:50%;bottom:20px;transform:translateX(-50%);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+#times{right:20px;top:18px}
+button{font:inherit;font-weight:700;color:var(--plum);background:none;border:0;border-radius:13px;min-height:44px;padding:0 15px;cursor:pointer;white-space:nowrap;flex:none}
+button:hover{background:#3b1f5c14}
+button[aria-pressed=true]{background:var(--plum);color:var(--cream)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:-1px}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:linear-gradient(#4fb4ea,#cdeefb);transition:opacity .8s;text-align:center;padding:24px}
+#load b{font-size:clamp(34px,7vw,56px);font-weight:800;line-height:1.05;color:var(--cream);text-shadow:0 3px 0 #3b1f5c88}
+#load div{width:min(300px,70vw);height:14px;border-radius:9px;background:#3b1f5c33;overflow:hidden}
+#load i{display:block;height:100%;width:0;background:var(--sun);border-radius:9px}
+#load.done{opacity:0;pointer-events:none}
+@media(max-width:640px){h1{left:16px;top:74px}#times{right:auto;left:12px;top:12px}button{padding:0 12px}#views{left:12px;right:12px;transform:none;bottom:12px}}
+@media(prefers-reduced-motion:reduce){#load{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D floating island. Drag to orbit, scroll or pinch to zoom, arrow keys to turn."></canvas>
+<h1>Toadstool Isle</h1>
+<div class="bar" id="times" role="group" aria-label="Time of day"></div>
+<div class="bar" id="views" role="group" aria-label="Fly to"></div>
+<div id="load"><b>Toadstool Isle</b><div><i id="fill"></i></div><span id="msg" role="status">Raising the island…</span></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
