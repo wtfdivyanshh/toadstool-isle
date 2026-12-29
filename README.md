@@ -80,3 +80,7 @@ git push origin $(git commit-tree main:site -p origin/gh-pages -m "Deploy site")
 ## Credits
 
 Built with [Blender](https://www.blender.org), [three.js](https://threejs.org), [glTF Transform](https://gltf-transform.dev) and [meshoptimizer](https://github.com/zeux/meshoptimizer).
+
+## License
+
+Released under the [MIT License](LICENSE). The decoder in `site/lib/` is part of meshoptimizer, © Arseny Kapoulkine, also under the MIT License.
