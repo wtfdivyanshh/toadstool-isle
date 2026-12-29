@@ -1,46 +1,82 @@
 # Toadstool Isle
 
-A floating fantasy island, modelled in Blender with Python and shown live in the browser with three.js.
+An interactive floating island that runs in the browser. Modelled procedurally in Blender, rendered in real time with three.js.
 
-[![Toadstool Isle](media/toadstool-isle.jpg)](https://wtfdivyanshh.github.io/toadstool-isle/)
+[**Live demo**](https://wtfdivyanshh.github.io/toadstool-isle/) &nbsp;·&nbsp; [**Video**](https://wtfdivyanshh.github.io/toadstool-isle/media/toadstool-isle.mp4)
 
-**[Explore it live](https://wtfdivyanshh.github.io/toadstool-isle/)** · **[Watch the 1-minute fly-through](media/toadstool-isle.mp4)**
+[![Toadstool Isle in daylight](site/media/toadstool-isle.jpg)](https://wtfdivyanshh.github.io/toadstool-isle/)
 
-## What's on the island
+| | |
+| :---: | :---: |
+| ![The waterfall and stone bridge](docs/images/waterfall.jpg) | ![The cliff village](docs/images/village.jpg) |
+| ![The rope bridge at sunset](docs/images/sunset.jpg) | ![The island at night](docs/images/night.jpg) |
 
-A giant mushroom tower with balconies and a spiral stair, a shingled cliff village, a lookout hut, puffy green and autumn trees, a waterfall that spills off the edge, a rope bridge, a stone arch bridge, a dock, a market stall and a few villagers.
+## Features
 
-- Drag to orbit, scroll or pinch to zoom, arrow keys to turn
-- Six fly-to views
-- Day, sunset and night
+- About 1.2 million triangles, generated from a single Python script and compressed to an 11 MB download
+- Day, sunset and night lighting with smooth transitions
+- Animated water, wind, clouds, hot-air balloons, birds, chimney smoke and fireflies
+- Six camera viewpoints, plus free orbit and zoom on mouse, touch and keyboard
+- Lowers its resolution automatically on slower devices, and respects reduced-motion settings
 
-## Run it yourself
+## Controls
 
-No build step. Serve the folder and open the address it shows:
+| Action | Mouse | Touch | Keyboard |
+| --- | --- | --- | --- |
+| Orbit | Drag | Drag | Left and right arrows |
+| Zoom | Scroll | Pinch | |
+| Pan | Right-drag | Two-finger drag | |
 
-```
+## Getting started
+
+The site is static and has no build step.
+
+```bash
 git clone https://github.com/wtfdivyanshh/toadstool-isle.git
 cd toadstool-isle
-npx serve
+npx serve site
 ```
 
-## Change the island
-
-| Path | What it is |
-| --- | --- |
-| `index.html`, `main.js` | The page and the three.js scene: light, water, wind, clouds, particles |
-| `island-model.json` | The compressed model that the page loads |
-| `blender/build_island.py` | Builds the whole island: cliff heights, paths, huts, trees, colours |
-| `blender/lib.py` | The modelling toolkit behind it |
-| `blender/toadstool-isle.blend` | The finished scene, lit, with a camera |
-
-To rebuild after editing the script:
+## Project structure
 
 ```
+toadstool-isle/
+├── site/                     The website, deployed to GitHub Pages
+│   ├── index.html
+│   ├── main.js               Scene, lighting, shaders, camera and controls
+│   ├── assets/               Compressed island model
+│   ├── lib/                  meshoptimizer decoder (third party)
+│   └── media/                Video and preview image
+├── blender/                  Model source
+│   ├── build_island.py       Generates the island
+│   ├── modelkit.py           Procedural modelling helpers
+│   ├── pack.mjs              Compresses the model for the web
+│   └── toadstool-isle.blend  Generated scene, ready to open in Blender
+└── docs/images/              README screenshots
+```
+
+## Rebuilding the model
+
+Requires Python 3.13 and Node.js.
+
+```bash
 cd blender
-pip install bpy scipy
+pip install -r requirements.txt
 npm install
 npm run build
 ```
 
-That writes `island.blend` and a fresh `../island-model.json`.
+This regenerates `toadstool-isle.blend` and `site/assets/island-model.json`. Terrain heights, paths, buildings, trees and colours are all defined in `build_island.py`.
+
+## Deployment
+
+GitHub Pages serves the `gh-pages` branch, which holds the contents of `site/`. To publish changes from `main`:
+
+```bash
+git fetch origin
+git push origin $(git commit-tree main:site -p origin/gh-pages -m "Deploy site"):gh-pages
+```
+
+## Credits
+
+Built with [Blender](https://www.blender.org), [three.js](https://threejs.org), [glTF Transform](https://gltf-transform.dev) and [meshoptimizer](https://github.com/zeux/meshoptimizer).

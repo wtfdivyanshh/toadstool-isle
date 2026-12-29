@@ -1,0 +1,6 @@
+* text=auto
+*.blend binary
+*.mp4 binary
+*.jpg binary
+site/assets/island-model.json linguist-generated -diff
+site/lib/* linguist-vendored
